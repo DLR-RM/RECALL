@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+title: "RECALL: Rehearsal-free Continual Learning for Object Classification"
+message: "If you use this software or the HOWS-CL-25 dataset, please cite the paper below."
+type: software
+authors:
+  - family-names: Knauer
+    given-names: Markus
+    email: markus.knauer@dlr.de
+    affiliation: "German Aerospace Center (DLR), Institute of Robotics and Mechatronics"
+    orcid: "https://orcid.org/0000-0001-8229-9410"
+  - family-names: Denninger
+    given-names: Maximilian
+    affiliation: "German Aerospace Center (DLR), Institute of Robotics and Mechatronics"
+  - family-names: Triebel
+    given-names: Rudolph
+    affiliation: "German Aerospace Center (DLR), Institute of Robotics and Mechatronics"
+license: MIT
+repository-code: "https://github.com/DLR-RM/RECALL"
+url: "https://markusknauer.github.io/projects/recall/"
+keywords:
+  - continual learning
+  - class-incremental learning
+  - object classification
+  - robotics
+preferred-citation:
+  type: conference-paper
+  title: "RECALL: Rehearsal-free Continual Learning for Object Classification"
+  authors:
+    - family-names: Knauer
+      given-names: Markus
+    - family-names: Denninger
+      given-names: Maximilian
+    - family-names: Triebel
+      given-names: Rudolph
+  collection-title: "2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  year: 2022
+  start: 63
+  end: 70
+  doi: "10.1109/IROS47612.2022.9981968"
+references:
+  - type: data
+    title: "HOWS-CL-25: Household Objects Within Simulation Dataset for Continual Learning"
+    authors:
+      - family-names: Knauer
+        given-names: Markus
+      - family-names: Denninger
+        given-names: Maximilian
+      - family-names: Triebel
+        given-names: Rudolph
+    publisher:
+      name: Zenodo
+    year: 2022
+    doi: "10.5281/zenodo.7189434"
+    url: "https://doi.org/10.5281/zenodo.7189434"

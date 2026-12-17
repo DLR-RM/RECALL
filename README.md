@@ -1,15 +1,24 @@
 # RECALL and HOWS
 
+[![Paper: IEEE IROS](https://img.shields.io/badge/IEEE%20IROS-2022-00629B.svg)](https://doi.org/10.1109/IROS47612.2022.9981968)
+[![arXiv](https://img.shields.io/badge/arXiv-2209.14774-b31b1b.svg)](https://arxiv.org/abs/2209.14774)
+[![Dataset DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.7189434-1682D4.svg)](https://doi.org/10.5281/zenodo.7189434)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Author: Markus Knauer (markus.knauer@dlr.de),
-Research Scientist @ German Aerospace Center (DLR), Institut of Robotics and Mechatronics, Munich, Germany &
-Doctoral candidate @ Technical University Munich (TUM).
+Authors: [Markus Knauer](https://markusknauer.github.io/), Maximilian Denninger, and Rudolph Triebel
 
-This repository contains the code of RECALL to reproduce the results from our IROS Paper.
-As well as some code to download and use our new dataset HOWS.
+Responsible: Markus Knauer (markus.knauer@dlr.de)
+Research Scientist @ German Aerospace Center (DLR), Institute of Robotics and Mechatronics, Munich, Germany &
+Doctoral candidate @ Technical University of Munich (TUM), Germany.
 
-[RECALL](#recall-rehearsal-free-continual-learning-for-object-classification) | [HOWS](#hows-houshold-objects-within-simulation-dataset) | [IROS paper](https://ieeexplore.ieee.org/document/9981968) | [Zenodo](https://zenodo.org/record/7189434) | [ArXiv paper](https://arxiv.org/abs/2209.14774) | [YouTube](https://youtu.be/P9buxiinVeI)
+This repository contains the code of RECALL to reproduce the results from our IROS paper,
+as well as code to download and use our dataset HOWS-CL-25.
+
+**[RECALL project page](https://markusknauer.github.io/projects/recall/)** | **[HOWS-CL-25 project page](https://markusknauer.github.io/projects/hows-cl-25/)** | [IEEE paper](https://doi.org/10.1109/IROS47612.2022.9981968) | [arXiv paper](https://arxiv.org/abs/2209.14774) | [Dataset on Zenodo](https://doi.org/10.5281/zenodo.7189434) | [YouTube](https://youtu.be/P9buxiinVeI)
+
+More projects on robot learning: [markusknauer.github.io](https://markusknauer.github.io/)
+
+Jump to: [RECALL](#recall-rehearsal-free-continual-learning-for-object-classification) | [HOWS](#hows-household-objects-within-simulation-dataset) | [Citation](#citation)
 
 <div align="center">
   <a href="https://www.youtube.com/watch?v=P9buxiinVeI"><img src="images/graphical_abstract.jpg" hspace="3%" vspace="60px"></a>
@@ -24,6 +33,10 @@ As well as some code to download and use our new dataset HOWS.
 
 This code is self-contained and should be able to run on any machine with enough memory.
 We only tested this code on Ubuntu 20.04 (it will not work under Windows out of the box).
+
+> **Note on the software environment:** the code was written in 2022 for Python 3.8, TensorFlow 2.5 (GPU, CUDA 11.2)
+> and TensorFlow Addons. To reproduce the paper's numbers, use exactly this environment (`requirements.yaml`);
+> newer TensorFlow/Keras versions are not supported.
 
 ### Setup
 The first step is to set up a new conda environment.
@@ -108,17 +121,17 @@ python recall.py --path_to_dataset $PATH_TO_DATASET --dataset_name "core50" --re
 python recall.py --path_to_dataset $PATH_TO_DATASET --dataset_name "icifar100"
 ```
 
-## HOWS: Houshold Objects within Simulation Dataset
+## HOWS: Household Objects Within Simulation Dataset
 
-[Download link to the dataset](https://zenodo.org/record/7189434)
+[Download link to the dataset](https://doi.org/10.5281/zenodo.7189434) | [HOWS-CL-25 project page](https://markusknauer.github.io/projects/hows-cl-25/)
 
 <div align="center">
-  <a href="https://zenodo.org/record/7189434"><img src="images/HOWS_overview.jpg" hspace="3%" vspace="30px" width="500"></a>
+  <a href="https://doi.org/10.5281/zenodo.7189434"><img src="images/HOWS_overview.jpg" hspace="3%" vspace="30px" width="500"></a>
 </div>
 
 ### Description:
 HOWS contains 150795 RGB images containing 25 categories, over 925 instances of household objects, and corresponding normal, depth, and segmentation images.
-The dataset was created using [Blenderproc](https://github.com/DLR-RM/BlenderProc).
+The dataset was created using [BlenderProc](https://github.com/DLR-RM/BlenderProc).
 
 #### The structure is as follows:
 ```
@@ -131,19 +144,19 @@ The dataset was created using [Blenderproc](https://github.com/DLR-RM/BlenderPro
 |    |               └── .hdf5 files     # Three images of random camera positions of the above object and scene in a .hdf5 format
 |    |                                   # Each .hdf5 contains an RGB image and corresponding depth, segmentation, and normal image
 |    └──  sequences
-|         └──.txt files                 # Loading order seperated into training/validation and sequences for Continual Learning (CL)
+|         └──.txt files                 # Loading order separated into training/validation and sequences for Continual Learning (CL)
 |    
 └── HOWS_CL_25_hdf5_features
     └── features_hdf5
-        └── sequences                   # The four and twelve sequence versions of HOWS
+        └── sequences                   # The five- and twelve-sequence versions of HOWS
             ├── training/validation     
-                └── .hdf5 files         # The HOWS features saved as .hdf5 file, where "*_long_version" means the twelve-sequence version and the others the four sequence version of HOWS.
-                                        # This also contains the collection.yaml for the four sequence version and collection_long_version.yaml for the twelve sequence version of HOWS. 
+                └── .hdf5 files         # The HOWS features saved as .hdf5 file, where "*_long_version" means the twelve-sequence version and the others the five-sequence version of HOWS.
+                                        # This also contains the collection.yaml for the five-sequence version and collection_long_version.yaml for the twelve sequence version of HOWS. 
 ```
 The folder "Images" contains the images organized according to the categories.
 Here we ensured that there are about 6000 images per category.
 
-The folder "Sequence" contains a structure in which the user can load the images (Continuous Learning CL) - but the dataset can also use for normal NN training.
+The folder "Sequence" contains a structure in which the user can load the images for Continual Learning (CL) — but the dataset can also be used for normal neural-network training.
 
 The directory "HOWS_CL_25_hdf5_features" ONLY contains the features of HOWS, calculated by ResNet50 (K. He et al. 2016) and saved as a .hdf5 file. 
 
@@ -168,9 +181,9 @@ y.shape:          # The shape of the labels y [in this case 5 categories]
 
 ### Getting started
 ### 1. Download the dataset
-Our HOWS dataset is hosted by [zenodo.org](https://zenodo.org/record/7189434). We provide the complete dataset
+Our HOWS dataset is hosted by [zenodo.org](https://doi.org/10.5281/zenodo.7189434). We provide the complete dataset
 with all RGB-D, normal and segmentation images split into three .zip archives: "HOWS_CL_25.zip", "HOWS_CL_25.z01" and "HOWS_CL_25.z02", which is in total 123 GB.
-And we also provide the calculated ResNet50-features of this dataset: "HOWS_CL_25_hdf5_features.zip", which is 3.5 GB. If you want to use the dataset for your machine learning approach or to run RECALL, we recommend only dowloading the features.
+And we also provide the calculated ResNet50-features of this dataset: "HOWS_CL_25_hdf5_features.zip", which is 3.5 GB. If you want to use the dataset for your machine learning approach or to run RECALL, we recommend only downloading the features.
 You can do so by executing the following command in your terminal or by downloading the features manually from zenodo.org:
 
 ```shell
@@ -190,9 +203,9 @@ In order to download the whole dataset, you need at least 123 GB of free memory 
 #Downloads the three .zip archives, combines them and unzip it --> Full dataset
 python HOWS/download_hows_dataset.py --path_to_dataset $PATH_TO_DATASET --images
 ```
-If that was successful you can continue reading at ["2. Dataset usage"](#2-datset-usage).
+If that was successful you can continue reading at ["2. Dataset usage"](#2-dataset-usage).
 
-If you prefer to download our dataset yourself, you find at [zenodo.org](https://zenodo.org/record/7189434). 
+If you prefer to download our dataset yourself, you can find it at [zenodo.org](https://doi.org/10.5281/zenodo.7189434). 
 
 You can also execute this in your terminal (linux):
 
@@ -200,17 +213,17 @@ You can also execute this in your terminal (linux):
 #Please execute this inside the PATH_TO_DATASET folder
 cd $PATH_TO_DATASET
 #Only downloading the features as .hdf5 file 
-curl https://zenodo.org/record/7189434/files/HOWS_CL_25_hdf5_features.zip --output HOWS_CL_25_hdf5_features.zip
+curl -L https://zenodo.org/records/7189434/files/HOWS_CL_25_hdf5_features.zip --output HOWS_CL_25_hdf5_features.zip
 
 #Downloading the full dataset
-curl https://zenodo.org/record/7189434/files/HOWS_CL_25.zip --output HOWS_CL_25.zip
-curl https://zenodo.org/record/7189434/files/HOWS_CL_25.z01 --output HOWS_CL_25.z01
-curl https://zenodo.org/record/7189434/files/HOWS_CL_25.z02 --output HOWS_CL_25.z02
+curl -L https://zenodo.org/records/7189434/files/HOWS_CL_25.zip --output HOWS_CL_25.zip
+curl -L https://zenodo.org/records/7189434/files/HOWS_CL_25.z01 --output HOWS_CL_25.z01
+curl -L https://zenodo.org/records/7189434/files/HOWS_CL_25.z02 --output HOWS_CL_25.z02
 ```
 
 After downloading the full dataset, please note that we split this into three .zip files.
 
---> In order to open it correctly you have to download all three parts and double-click on one of them in you window manager.
+--> In order to open it correctly you have to download all three parts and double-click on one of them in your window manager.
 
 If you are using a terminal, you have to merge the files into one .zip file before you can open it:
 
@@ -222,7 +235,7 @@ zip -F HOWS_CL_25.zip --out HOWS_complete.zip
 unzip HOWS_complete.zip
 ```
 
-### 2. Datset usage
+### 2. Dataset usage
 For using this dataset for a machine learning / deep learning setup, we refer to the [RECALL chapter](#recall-rehearsal-free-continual-learning-for-object-classification).
 Here you can skip the "Get datasets" part if you are only interested in HOWS.
 This also includes an example for a HOWS feature loader.
@@ -232,32 +245,34 @@ We also provide a script to create your own image-loading order from HOWS in for
 And finally, we also provide a loader for the HOWS images: [HOWS/hows_import.py](HOWS/hows_import.py)
 Please note that this code will return the images and labels. To use them you have to adapt the code at the end to hand over the data to your approach or wherever you want to use them.
 ```bash
-# Load RBG images for training of the first sequence of HOWS
+# Load RGB images for training of the first sequence of HOWS
 python HOWS/hows_import.py --path_to_dataset $PATH_TO_DATASET --dataset_name hows --sequence base --mode train
 
 # Load RGB images for validation of the second sequence of HOWS long
 python HOWS/hows_import.py --path_to_dataset $PATH_TO_DATASET --dataset_name hows_long --sequence seq1 --mode validation
 ```
 
-## Citation 
+## Citation
 
 If you use RECALL or HOWS in a research project or publication, please cite as follows:
 
-```
-@article{knauer2022recall,
-  title={RECALL: Rehearsal-free Continual Learning for Object Classification},
+```bibtex
+@inproceedings{knauer2022recall,
+  title={{RECALL}: Rehearsal-free Continual Learning for Object Classification},
   author={Knauer, Markus and Denninger, Maximilian and Triebel, Rudolph},
-  journal={IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  booktitle={2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages={63--70},
+  year={2022},
   doi={10.1109/IROS47612.2022.9981968}
-  year={2022}
 }
+
 @dataset{knauer2022hows,
-  title={HOWS-CL-25: Household Objects Within Simulation Dataset for Continual Learning},
+  title={{HOWS-CL-25}: Household Objects Within Simulation Dataset for Continual Learning},
   author={Knauer, Markus and Denninger, Maximilian and Triebel, Rudolph},
   publisher={Zenodo},
-  year={2022}
-  doi={10.5281/zenodo.7189434}
-  url={https://doi.org/10.5281/zenodo.7189434
+  year={2022},
+  doi={10.5281/zenodo.7189434},
+  url={https://doi.org/10.5281/zenodo.7189434}
 }
 ```
 

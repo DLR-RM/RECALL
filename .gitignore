@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Datasets, features and training logs (see README: PATH_TO_DATASET)
+RECALL_datasets/
+logs/
+
+# IDEs / OS
+.idea/
+.vscode/
+.DS_Store
