@@ -8,7 +8,7 @@
 #                                                                              #
 # Date: 21-10-2022                                                             #
 # Author: Markus Knauer                                                        #
-# E-mail: markus.knauer@dlr.de                                                 #
+# E-mail: m.knauer@tum.de                                                      #
 # Website: https://github.com/DLR-RM/RECALL                                    #
 ################################################################################
 
@@ -23,7 +23,7 @@ __author__ = "Markus Knauer, Maximilian Denninger, Rudolph Triebel"
 __license__ = "MIT"
 __version__ = "1.0"
 __maintainer__ = "Markus Knauer"
-__email__ = "markus.knauer@dlr.de"
+__email__ = "m.knauer@tum.de"
 
 import os
 from os.path import join
