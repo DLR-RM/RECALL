@@ -8,9 +8,8 @@
 Authors: [Markus Knauer](https://markusknauer.github.io/), Maximilian Denninger, and Rudolph Triebel
 
 Responsible: Markus Knauer (m.knauer@tum.de)
-Senior ML Engineer @ [Athenyx Robotics](https://athenyxrobotics.com/) &
+Research Scientist @ German Aerospace Center (DLR), Institute of Robotics and Mechatronics, Munich, Germany &
 Doctoral candidate @ Technical University of Munich (TUM), Germany.
-This work was done at the German Aerospace Center (DLR), Institute of Robotics and Mechatronics.
 
 This repository contains the code of RECALL to reproduce the results from our IROS paper,
 as well as code to download and use our dataset HOWS-CL-25.
