@@ -7,7 +7,7 @@
 
 Authors: [Markus Knauer](https://markusknauer.github.io/), Maximilian Denninger, and Rudolph Triebel
 
-Responsible: Markus Knauer (markus.knauer@dlr.de)
+Responsible: Markus Knauer (m.knauer@tum.de)
 Research Scientist @ German Aerospace Center (DLR), Institute of Robotics and Mechatronics, Munich, Germany &
 Doctoral candidate @ Technical University of Munich (TUM), Germany.
 
